@@ -1,0 +1,84 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+ generator client {
+
+   provider = "prisma-client"
+   output   = "../generated/prisma"
+
+}
+
+ datasource db { 
+  
+      provider = "postgresql" 
+ 
+ }
+
+ model User {
+     id           String     @id     @default( uuid() )
+     email        String     @unique
+     provider     AuthProvider?
+     name        String  
+     conversiations  ConverSation[]  
+
+ }  
+
+
+enum AuthProvider {    
+
+      Github
+      Google 
+ 
+ }
+
+model ConverSation {
+
+      id     String  @id  @default(uuid())
+      title  String 
+      slug   String
+      userId String 
+      createdAt DateTime @default( now() )
+      messages Message[]
+      user    User      @relation( fields: [userId] , references: [id] )
+
+      // each conversation will have followup
+      followup  FollowUp?
+
+ }
+
+
+model Message {
+
+      id         Int   @id   @default( autoincrement() ) 
+      content    String
+      role       UserRole 
+      conversationId String
+      createdAt   DateTime         @default( now() ) 
+      conversiation  ConverSation  @relation( fields: [conversationId] , references: [id] )
+
+ }
+
+
+ model FollowUp {
+
+      id             Int  @id @default(autoincrement() )
+      questions      String[]
+      conversationId    String  @unique
+      createdAt      DateTime      @default( now() )
+      conversation   ConverSation  @relation(fields: [conversationId] , references: [id] ) 
+ 
+ }
+
+
+enum UserRole {
+       
+       User 
+       Assistant 
+
+ }
+
+
+// each conversation will have a followup 
+// this will be updated after every chat user will do 
+
