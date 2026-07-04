@@ -1,21 +1,29 @@
 # dependencies (bun install)
 node_modules
 
+# Ignore specific files
+.env
+config.ts
+
 # output
-out
-dist
-*.tgz
+
+ out
+ dist
+ *.tgz
 
 # code coverage
+
 coverage
 *.lcov
 
 # logs
+
 logs
 _.log
 report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # dotenv environment variable files
+
 .env
 .env.development.local
 .env.test.local
@@ -29,10 +37,7 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # IntelliJ based IDEs
 .idea
-
 # Finder (MacOS) folder config
 .DS_Store
-
 /generated/prisma
-
 /generated/prisma
